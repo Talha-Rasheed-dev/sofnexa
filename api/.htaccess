@@ -1,0 +1,35 @@
+# Root .htaccess for hosts where the domain's document root is this folder (typical shared hosting / cPanel public_html).
+# Everything is served through public/ ; .env, app/, vendor/, storage/ etc. are never exposed.
+# If your host lets you point the domain at the "public" folder instead, you do not need this file.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve hidden files (.env, .git, .htaccess ...)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Already rewritten into public/ - stop here (prevents rewrite loop)
+    RewriteRule ^public/ - [L]
+
+    # Static files that exist in public/ (assets, uploads, icons, sitemap.xml ...)
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Everything else goes to Laravel (API + the React app with server-side SEO tags)
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Block direct access to sensitive file types, even if rewrite is disabled
+<FilesMatch "\.(env|log|lock|json|md|sqlite|sql|bak|ini|zip)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

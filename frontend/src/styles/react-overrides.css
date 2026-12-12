@@ -1,0 +1,21 @@
+/* React-specific additions on top of the shared site.css */
+
+/* Loops: the markup holds one set of items, extra sets are added by <Loop/> to fill the width. */
+.loop-set { display: flex; flex: 0 0 auto; gap: var(--gap, 1.5rem); padding-right: var(--gap, 1.5rem); }
+.marquee { --gap: 3.5rem; }
+.slider { --gap: 1.5rem; }
+.marquee-track, .slider-track { display: flex; width: max-content; gap: 0; }
+.slider-track { padding: .5rem 0 1rem; }
+.slider:not(.is-live) .loop-set { padding-left: 1.5rem; }
+.slide { width: 300px; flex: 0 0 auto; }
+@media (max-width: 575px) { .slide { width: 270px; } }
+.slider.is-live .slider-track { padding-left: 0; padding-right: 0; }
+
+/* React renders the modal itself (no Bootstrap JS) */
+.modal.show.d-block { background: rgba(0, 0, 0, .0); overflow-y: auto; }
+.modal-backdrop.show { opacity: .6; }
+
+/* focus ring that works on both themes */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compare-bar .btn.disabled { pointer-events: none; opacity: .5; }
+.visually-hidden { position: absolute !important; }

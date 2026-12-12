@@ -1,0 +1,32 @@
+# dependencies and build output
+node_modules/
+vendor/
+frontend/dist/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# leftover unused copy (see README)
+/backend/
+
+# runtime / user data
+*.log
+.DS_Store
+api/storage/logs/
+api/storage/framework/cache/data/
+api/storage/framework/sessions/
+api/storage/framework/views/
+api/public/uploads/leads/
+# only the project and product images referenced by api/database/sofnexa.sql are tracked
+api/public/uploads/*.webp
+api/public/uploads/*.jfif
+api/public/uploads/*.jpg
+api/public/uploads/*.png
+api/public/uploads/portfolio/
+api/public/hot
+.phpunit.result.cache
+.idea/
+.vscode/

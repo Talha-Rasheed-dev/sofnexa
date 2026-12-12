@@ -1,0 +1,34 @@
+/* ===== Soft motion layer (flat, no 3D tilt) ===== */
+.hero { position: relative; }
+.orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; will-change: transform; }
+.orb.o1 { width: 340px; height: 340px; left: -80px; top: 12%; background: color-mix(in srgb, var(--accent) 55%, transparent); animation: drift 16s ease-in-out infinite; }
+.orb.o2 { width: 420px; height: 420px; right: -120px; top: -60px; background: rgba(16, 185, 129, .38); animation: drift 20s ease-in-out infinite reverse; }
+.orb.o3 { width: 260px; height: 260px; left: 42%; bottom: -90px; background: rgba(255, 120, 200, .22); animation: drift 24s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(40px, -30px, 0) scale(1.08); } 66% { transform: translate3d(-30px, 30px, 0) scale(.94); } }
+html[data-theme="light"] .orb { opacity: .3; }
+@keyframes floatT { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* scroll reveal: simple fade up, staggered inside rows */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity .8s ease, translate .9s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; translate: none; }
+.row > :nth-child(2) > .reveal { transition-delay: .08s; }
+.row > :nth-child(3) > .reveal { transition-delay: .16s; }
+.row > :nth-child(4) > .reveal { transition-delay: .24s; }
+.row > :nth-child(5) > .reveal { transition-delay: .32s; }
+.row > :nth-child(6) > .reveal { transition-delay: .4s; }
+
+/* page hero + small touches */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero::before { content: ''; position: absolute; width: 380px; height: 380px; right: -90px; top: -120px; border-radius: 50%; filter: blur(70px);
+  background: color-mix(in srgb, var(--accent) 35%, transparent); opacity: .5; animation: drift 18s ease-in-out infinite; pointer-events: none; }
+.page-hero > * { position: relative; }
+.eyebrow::before { animation: grow 1.2s ease both; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.marquee-track i { animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .35; transform: scale(.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .page-hero::before, .marquee-track i, .eyebrow::before { animation: none !important; }
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
